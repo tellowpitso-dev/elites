@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IWB PTY LTD - Fighting e-Waste</title>
+    <style>
+        /* CSS Reset and Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00D4AA;
+            --primary-dark: #00B894;
+            --secondary: #6C5CE7;
+            --accent: #FF9F43;
+            --accent-dark: #FF7B00;
+            --dark: #2D3436;
+            --light: #F5F6FA;
+            --gray: #636E72;
+            --tech-blue: #0984E3;
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --glow: 0 0 20px rgba(0, 212, 170, 0.3);
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #0C0F1D 0%, #1A1E2F 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(13, 17, 33, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 212, 170, 0.2);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            font-size: 2.2rem;
+        }
+
+        .logo span {
+            background: linear-gradient(45deg, var(--primary), var(--tech-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Navigation Styles */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 170, 0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::before {
+            left: 100%;
+        }
+
+        .nav-menu a:hover {
+            border-color: var(--primary);
+            box-shadow: var(--glow);
+        }
+
+        .nav-menu a.active {
+            background: linear-gradient(45deg, var(--primary), var(--tech-blue));
+            box-shadow: var(--glow);
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .hamburger:hover {
+            background: rgba(0, 212, 170, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(12, 15, 29, 0.9) 0%, rgba(26, 30, 47, 0.8) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="circuit" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40h80M40 0v80" stroke="%2300D4AA" stroke-width="1" opacity="0.1"/></pattern></defs><rect width="1200" height="800" fill="url(%23circuit)"/><circle cx="200" cy="200" r="3" fill="%2300D4AA" opacity="0.3"/><circle cx="800" cy="400" r="2" fill="%236C5CE7" opacity="0.3"/><circle cx="1000" cy="600" r="4" fill="%23FF9F43" opacity="0.3"/></svg>');
+            background-size: cover;
+            color: white;
+            padding: 10rem 0 8rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            background: linear-gradient(45deg, var(--primary), var(--tech-blue), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+            color: #B2BEC3;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(45deg, var(--primary), var(--tech-blue));
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--glow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 212, 170, 0.4);
+        }
+
+        /* Content Section */
+        .content-section {
+            padding: 8rem 0;
+            background: rgba(13, 17, 33, 0.7);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title h2 {
+            font-size: 3.2rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+            box-shadow: var(--glow);
+        }
+
+        .section-title p {
+            color: #B2BEC3;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .column {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .column::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .column:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: rgba(0, 212, 170, 0.3);
+        }
+
+        .column-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .column h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .column p {
+            color: #B2BEC3;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, rgba(12, 15, 29, 0.8) 0%, rgba(26, 30, 47, 0.6) 100%);
+        }
+
+        .service-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            border-color: rgba(108, 92, 231, 0.3);
+        }
+
+        .service-icon {
+            background: linear-gradient(135deg, var(--secondary), var(--tech-blue));
+            color: white;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .service-content {
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .service-content h3 {
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.6rem;
+        }
+
+        .service-content p {
+            color: #B2BEC3;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 0;
+            background: rgba(13, 17, 33, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, var(--secondary), var(--tech-blue));
+            color: white;
+            padding: 3.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-detail:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateX(10px);
+        }
+
+        .contact-detail i {
+            margin-right: 1.5rem;
+            margin-top: 0.2rem;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-form {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            padding: 3.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: #B2BEC3;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: var(--glow);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(8, 11, 23, 0.95);
+            color: white;
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(0, 212, 170, 0.2);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .footer-links a {
+            color: #B2BEC3;
+            text-decoration: none;
+            transition: var(--transition);
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            border: 1px solid transparent;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            border-color: rgba(0, 212, 170, 0.3);
+            background: rgba(0, 212, 170, 0.1);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #636E72;
+            font-size: 0.9rem;
+        }
+
+        /* Particle Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(13, 17, 33, 0.95);
+                backdrop-filter: blur(20px);
+                width: 85%;
+                max-width: 300px;
+                height: calc(100vh - 80px);
+                box-shadow: -5px 0 25px rgba(0,0,0,0.3);
+                transition: var(--transition);
+                padding: 2rem;
+                gap: 1rem;
+                z-index: 1000;
+                border-left: 1px solid rgba(0, 212, 170, 0.2);
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-menu a {
+                padding: 1.2rem;
+                text-align: center;
+                border-radius: 15px;
+                background: rgba(255,255,255,0.05);
+                border: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .columns,
+            .service-cards,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .column,
+            .contact-info,
+            .contact-form {
+                padding: 2rem;
+            }
+            
+            .hero {
+                padding: 8rem 0 6rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">♻️</span>
+                IWB <span>PTY LTD</span>
+            </a>
+            <button class="hamburger" id="hamburger">☰</button>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Homepage -->
+        <section id="home-page" class="page-content">
+            <!-- Hero Section -->
+            <section class="hero fade-in">
+                <div class="container hero-content">
+                    <h1>Fighting e-Waste, Forging a Sustainable Future</h1>
+                    <p>Join the tech revolution against electronic waste. We transform discarded electronics into opportunities for a cleaner, smarter planet.</p>
+                    <a href="#about" class="btn">
+                        <span>Learn More</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Content Section -->
+            <section class="content-section" id="about">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Our Mission</h2>
+                        <p>We're revolutionizing e-waste management through cutting-edge technology and sustainable innovation, creating a circular economy for electronics.</p>
+                    </div>
+                    <div class="columns">
+                        <div class="column fade-in">
+                            <div class="column-icon">🌍</div>
+                            <h3>The Digital Waste Crisis</h3>
+                            <p>With over 53 million tons of e-waste generated annually, we're facing an environmental emergency. Toxic materials from electronics contaminate our soil and water, while valuable resources go to waste.</p>
+                        </div>
+                        <div class="column fade-in">
+                            <div class="column-icon">🚀</div>
+                            <h3>Tech-Driven Solutions</h3>
+                            <p>Using AI-powered sorting, blockchain tracking, and advanced recycling technologies, we're creating the most efficient e-waste management system on the planet.</p>
+                        </div>
+                        <div class="column fade-in">
+                            <div class="column-icon">💚</div>
+                            <h3>Environmental Impact</h3>
+                            <p>Our innovative approach has already diverted over 100,000 devices from landfills, recovering precious metals and preventing hazardous materials from polluting our ecosystem.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Services Page -->
+        <section id="services-page" class="page-content" style="display: none;">
+            <section class="services">
+                <div class="container">
+                    <div class="section-title">
+                        <h1>Our Services</h1>
+                        <p>Advanced e-waste solutions powered by technology and sustainability</p>
+                    </div>
+                    <div class="service-cards">
+                        <div class="service-card fade-in">
+                            <div class="service-icon">
+                                🔄
+                            </div>
+                            <div class="service-content">
+                                <h3>Corporate e-Waste Recycling</h3>
+                                <p>Smart recycling programs for enterprises featuring IoT-enabled collection bins, real-time tracking, and comprehensive compliance reporting with blockchain verification.</p>
+                            </div>
+                        </div>
+                        <div class="service-card fade-in">
+                            <div class="service-icon">
+                                🔐
+                            </div>
+                            <div class="service-content">
+                                <h3>Secure Data Destruction</h3>
+                                <p>Military-grade data erasure with certified destruction protocols. Our AI systems ensure complete data sanitization with detailed audit trails and compliance documentation.</p>
+                            </div>
+                        </div>
+                        <div class="service-card fade-in">
+                            <div class="service-icon">
+                                📍
+                            </div>
+                            <div class="service-content">
+                                <h3>Smart Drop-off Network</h3>
+                                <p>Network of intelligent collection points with mobile app integration, reward systems, and educational displays to encourage community participation in e-waste recycling.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact-page" class="page-content" style="display: none;">
+            <section class="contact">
+                <div class="container">
+                    <div class="section-title">
+                        <h1>Contact Us</h1>
+                        <p>Ready to transform your e-waste management? Let's build a sustainable future together.</p>
+                    </div>
+                    <div class="contact-container">
+                        <div class="contact-info fade-in">
+                            <h3>Get In Touch</h3>
+                            <div class="contact-details">
+                                <div class="contact-detail">
+                                    <i>📍</i>
+                                    <div>
+                                        <p><strong> Location</strong></p>
+                                        <p>123 Innovation Drive<br>Tech M, <br>Lesotho</p>
+                                    </div>
+                                </div>
+                                <div class="contact-detail">
+                                    <i>📞</i>
+                                    <div>
+                                        <p><strong>Digital</strong></p>
+                                        <p>+266 58871210</p>
+                                    </div>
+                                </div>
+                                <div class="contact-detail">
+                                    <i>✉️</i>
+                                    <div>
+                                        <p><strong>Email Portal</strong></p>
+                                        <p>solutions@iwb-pty-ltd.com.ac</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-form fade-in">
+                            <form id="contactForm">
+                                <div class="form-group">
+                                    <label for="name">Full Name</label>
+                                    <input type="text" id="name" class="form-control" required placeholder="Enter your full name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" class="form-control" required placeholder="Enter your email address">
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Your Message</label>
+                                    <textarea id="message" class="form-control" required placeholder="Tell us about your e-waste challenges and sustainability goals"></textarea>
+                                </div>
+                                <button type="submit" class="btn">
+                                    <span>Send Message</span>
+                                    <span>🚀</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <span class="logo-icon">♻️</span>
+                        IWB <span>PTY LTD</span>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="services.html">Services</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 IWB PTY LTD. All rights reserved. | Building a Sustainable Digital Future</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create particle background
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random properties
+                const size = Math.random() * 4 + 1;
+                const colors = ['#00D4AA', '#6C5CE7', '#FF9F43', '#0984E3'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.background = color;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 20}s`;
+                particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Page Navigation
+        document.querySelectorAll('a[href]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                if (href.endsWith('.html') && !href.startsWith('#')) {
+                    e.preventDefault();
+                    const page = href.replace('.html', '');
+                    showPage(page);
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-menu a').forEach(a => {
+                        a.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                    hamburger.textContent = '☰';
+                }
+            });
+        });
+
+        function showPage(page) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected page
+            let targetPage;
+            if (page === 'index' || page === '') {
+                targetPage = document.getElementById('home-page');
+                document.title = 'IWB PTY LTD - Fighting e-Waste';
+            } else {
+                targetPage = document.getElementById(page + '-page');
+                document.title = `IWB PTY LTD - ${page.charAt(0).toUpperCase() + page.slice(1)}`;
+            }
+            
+            if (targetPage) {
+                targetPage.style.display = 'block';
+                
+                // Add fade-in animation to elements
+                const elements = targetPage.querySelectorAll('.fade-in');
+                elements.forEach((el, index) => {
+                    el.style.animationDelay = `${index * 0.2}s`;
+                });
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! Our sustainability team will contact you within 24 hours.');
+            this.reset();
+        });
+
+        // Initialize
+        createParticles();
+        showPage('index');
+    </script>
+</body>
+</html>
